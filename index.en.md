@@ -8,7 +8,7 @@ English · [简体中文](index.md)
 
 ## Meet BrickBookmark in One Line
 
-**BrickBookmark** is a bookmark manager that **works the moment you install it — no registration, no login required**. A sidebar gives you one-click access to your frequently used bookmarks, while the full management page handles folders, tags, batch organization, and "bookmark health maintenance". Optionally connect a self-hosted server to unlock account and feedback features. Supports Chrome / Edge / Firefox and other major browsers.
+**BrickBookmark** is a bookmark manager that **works the moment you install it — no registration, no login required**. A sidebar gives you one-click access to your frequently used bookmarks, while the full management page handles folders, tags, batch organization, and "bookmark health maintenance". Optional account sign-in unlocks announcements, update checks, and in-app feedback. Supports Chrome / Edge / Firefox and other major browsers; Chromium browsers also get a New Tab dashboard.
 
 ## Why BrickBookmark
 
@@ -33,7 +33,7 @@ Like any asset, a bookmark library can "get sick": dead links, duplicate entries
 
 - **Link checker** — batch-detects dead links with real-time progress; you can stop it anytime
 - **Duplicate finder** — normalizes URLs to spot duplicates and merges them in one click (along with tags and notes)
-- **Title refresher** — batch-updates page titles and icons
+- **Title refresher** — batch-fetches page titles and updates bookmark titles after you confirm
 
 This is maintenance capability that mainstream tools (Raindrop / Toby / OneTab, etc.) generally lack.
 
@@ -47,26 +47,32 @@ The `.bbmk` encrypted backup format lets you safely take your bookmark library o
 
 ### Highlight 5: A restrained, considered experience
 
-- OKLCH color system with dark / light modes that transition naturally
-- WCAG 2.1 AA contrast, full keyboard navigation, and support for reduced-motion preferences
-- Simplified Chinese / English bilingual UI, automatically following your browser language
+- OKLCH color system with four themes (Light Green / Dark / Forest / Light), with natural light-dark transitions
+- WCAG 2.1 AA contrast, keyboard-accessible dialogs and menus, and support for reduced-motion preferences
+- 11 UI languages (Simplified Chinese, Traditional Chinese, English, Japanese, German, Spanish, Brazilian Portuguese, French, Russian, Korean, Indonesian), automatically following your browser language
 
 ## Features at a Glance
 
 > Everything you'd expect from a complete bookmark manager:
 
 - **Bookmarks** — list / grid / folder-tree views, global search with four sort rules, pinning, batch move / tag / delete, notes and tags
+- **New Tab** (Chromium only) — greeting and date, unified search (bookmarks / URLs / your browser's default search engine), pinned and frequent bookmark grid, recent list
 - **Folders** — tree navigation, multi-color markers, drag-and-drop sorting, recycle bin protection
+- **Encrypted folders** — AES-256-GCM local encryption, unlocked with a password or recovery code, stored on your device only and never uploaded
 - **Tags** — create / edit / delete with colors, tag merging, filter by tag
 - **Tools** — import / export (cross-browser HTML and `.bbmk`), link checker, duplicate finder, title refresher
-- **Settings** — theme, font size, default sorting, language, maintenance actions
+- **Account** (optional) — sign-up / login, GitHub / Google third-party sign-in and binding (X and Edge pending configuration), update check and in-app feedback
+- **Settings** — four themes, font size, default sorting, 11 languages, maintenance actions
 
 ## Security & Privacy
 
 - **Local by default**: core features collect, store, or upload no personal data; no ads, analytics, or tracking components
-- **Minimal permissions**: only the permissions strictly required (bookmarks, storage, side panel, tabs, favicon, third-party sign-in, and host access — used solely for user-triggered link checking and title refresh)
-- **Optional server features**: account login and feedback require explicit opt-in, fully encrypted over HTTPS; the server is hosted in Hong Kong, China, so enabling these features involves cross-border data transfer. When not in use, no personal data is transmitted (the management page does auto-fetch product announcements, which contain no personal data)
-- **Predictable network behavior**: apart from the above, network requests are only sent to the sites you choose when you actively run link checking or title refresh
+- **Minimal permissions**:
+  - Chromium (Chrome / Edge): `bookmarks`, `storage`, `tabs`, `favicon`, `sidePanel`, `search` (only to hand New Tab search queries to your browser's default search engine), `identity` (only for third-party sign-in authorization)
+  - Firefox: `bookmarks`, `storage`, `tabs`, `identity` (the sidebar is provided by `sidebar_action`, site icons are generated locally, and `favicon` / `sidePanel` / `search` are not requested)
+  - Host access is optional and requested per domain only when you actively run link checking or title refresh
+- **Optional server features**: account login, third-party account binding, update checks, and feedback require explicit opt-in and are fully encrypted over HTTPS; the server is operated by the developer and hosted in Hong Kong, China, so enabling these features involves cross-border data transfer. When not in use, no personal data is transmitted (the management page does auto-fetch product announcements, which contain no personal data). The Firefox build also requests data-collection consent before login, registration, third-party sign-in, binding, or feedback submission; if declined, no network request is sent
+- **Predictable network behavior**: apart from the server interactions above, network requests are only sent to the sites you choose when you actively run link checking or title refresh
 - **Uninstall = erase**: all local data is deleted when the extension is removed
 - **Privacy policy**: full disclosure in the [privacy policy (Chrome)](privacy/V1.1.0/Chrome/PRIVACY.en.md), with [Edge](privacy/V1.1.0/Edge/PRIVACY.en.md) and [Firefox](privacy/V1.1.0/Firefox/PRIVACY.en.md) versions.
 
@@ -74,8 +80,8 @@ The `.bbmk` encrypted backup format lets you safely take your bookmark library o
 
 - **Download**:
 	- **Official Releases**
-		- [1.0.0](https://github.com/brick9527/brick_bookmark_profile/releases/tag/v1.0.0) (Latest stable)
-		- [0.14.5](https://github.com/brick9527/brick_bookmark_profile/releases/tag/v0.14.5) (Previous)
+		- [1.1.0](https://github.com/brick9527/brick_bookmark_profile/releases/tag/v1.1.0) (Latest stable)
+		- [1.0.0](https://github.com/brick9527/brick_bookmark_profile/releases/tag/v1.0.0) (Previous)
 	- **Chrome Web Store**: [Details](https://chromewebstore.google.com/detail/fjceacmceeocajhjeljmdhhdffegmbbe?utm_source=item-share-cb)
 	- **Firefox Add-ons**: [Details](https://addons.mozilla.org/zh-CN/firefox/addon/brickbookmark/)
 - **Donate**: [ko-fi@brick9527](https://ko-fi.com/brick9527)
